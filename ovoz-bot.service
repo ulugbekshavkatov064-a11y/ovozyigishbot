@@ -1,0 +1,13 @@
+# Docker ishlatmasangiz: /etc/systemd/system/ovoz-bot.service
+[Unit]
+Description=Ovoz yig'ish Telegram boti
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/ovoz-bot
+ExecStart=/opt/ovoz-bot/.venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
